@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <title>Security Framework & Tools - Singularidad</title>
+        <meta name="description" content="STRIDE threat model and recommended security tools">
+        <meta name="keywords" content="Framework, Tools, Resources, STRIDE, Threat Model">
+        <meta charset="utf-8">
+        <meta name="author" content="Singularidad Security Services">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        
+        <!-- Favicons -->
+        <link rel="shortcut icon" href="images/fingerprint.ico">
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="css/modern-style.css">
+        
+    </head>
+        
+    <body>
+        <!-- Animated Background -->
+        <div class="animated-bg">
+            <div class="bg-line"></div>
+            <div class="bg-line"></div>
+            <div class="bg-line"></div>
+            <div class="bg-particles"></div>
+        </div>
+
+        <!-- Page Wrap -->
+        <div class="page" id="top">
+            
+            <!-- Navigation panel -->
+            <nav class="navbar">
+                <div class="navbar-container">
+                    <div class="navbar-logo">
+                        <a href="index.html">
+                            <span class="logo-text">SINGULARIDAD</span>
+                        </a>
+                    </div>
+                    <div class="menu-toggle" id="mobile-menu">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </div>
+                    <ul class="navbar-menu" id="navbar-menu">
+                        <li class="navbar-item"><a href="index.html#home" class="navbar-link">Home</a></li>
+                        <li class="navbar-item"><a href="index.html#about" class="navbar-link">About</a></li>
+                        <li class="navbar-item"><a href="index.html#services" class="navbar-link">Services</a></li>
+                        <li class="navbar-item"><a href="security-levels.html" class="navbar-link">Security Levels</a></li>
+                        <li class="navbar-item"><a href="implementation.html" class="navbar-link">Implementation</a></li>
+                        <li class="navbar-item"><a href="resources.html" class="navbar-link active">Resources</a></li>
+                        <li class="navbar-item"><a href="index.html#contact" class="navbar-link">Contact</a></li>
+                    </ul>
+                </div>
+            </nav>
+            <!-- End Navigation panel -->
+            
+            
+            <!-- Hero Section -->
+            <section class="hero-section" id="home">
+                <div class="hero-content">
+                    <div class="terminal-header">
+                        <span class="terminal-dot red"></span>
+                        <span class="terminal-dot yellow"></span>
+                        <span class="terminal-dot green"></span>
+                    </div>
+                    <div class="terminal-body">
+                        <p class="terminal-line">$ Security Framework & Tools</p>
+                        <p class="terminal-line"><span class="cursor">></span> STRIDE Model & Recommendations</p>
+                        <p class="terminal-line">$ Tools | Resources | Best Practices</p>
+                        <p class="terminal-line"><span class="cursor">></span> <span class="typing-text"></span></p>
+                    </div>
+                </div>
+                <div class="scroll-indicator">
+                    <div class="scroll-dot"></div>
+                </div>
+            </section>
+            <!-- End Hero Section -->
+
+            
+            <!-- STRIDE Framework Section -->
+            <section class="about-section" id="stride">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2 class="section-title">STRIDE Threat Model</h2>
+                        <div class="title-line"></div>
+                    </div>
+                    
+                    <p class="section-intro">
+                        STRIDE is a comprehensive threat modeling framework specifically designed for high-profile individuals facing sophisticated adversaries. It addresses six key threat categories through systematic identification and mitigation of security risks.
+                    </p>
+
+                    <!-- S - Spoofing -->
+                    <div class="security-level">
+                        <div class="level-header">
+                            <h3 class="level-title">🎭 S - Spoofing (Identity Impersonation)</h3>
+                        </div>
+                        <div class="level-content">
+                            <p class="level-description">
+                                Threats where an attacker impersonates another person or system to gain unauthorized access or trust.
+                            </p>
+                            <div class="level-components">
+                                <div style="width: 100%;">
+                                    <h4>Threat Examples</h4>
+                                    <ul>
+                                        <li>Email spoofing and phishing attacks</li>
+                                        <li>SIM card hijacking for account recovery</li>
+                                        <li>Fake social media profiles impersonating you</li>
+                                        <li>Domain spoofing for credential theft</li>
+                                    </ul>
+
+                                    <h4>Mitigation Strategies</h4>
+                                    <ul>
+                                        <li>Enable 2FA/MFA on all critical accounts (hardware keys preferred)</li>
+                                        <li>YubiKey or Titan Security Key for strongest authentication</li>
+                                        <li>DKIM, SPF, DMARC email authentication protocols</li>
+                                        <li>Recovery phone verified regularly with carrier</li>
+                                        <li>Email aliases for different contexts</li>
+                                        <li>Monitor credit reports for account opening fraud</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- T - Tampering -->
+                    <div class="security-level">
+                        <div class="level-header">
+                            <h3 class="level-title">🔧 T - Tampering (Data Modification)</h3>
+                        </div>
+                        <div class="level-content">
+                            <p class="level-description">
+                                Threats involving unauthorized modification of data in transit or at rest to alter functionality or corrupt integrity.
+                            </p>
+                            <div class="level-components">
+                                <div style="width: 100%;">
+                                    <h4>Threat Examples</h4>
+                                    <ul>
+                                        <li>Man-in-the-middle attacks on communications</li>
+                                        <li>Malware modifying system files</li>
+                                        <li>Supply chain compromise of software/hardware</li>
+                                        <li>Database manipulation for fraud</li>
+                                    </ul>
+
+                                    <h4>Mitigation Strategies</h4>
+                                    <ul>
+                                        <li>End-to-end encryption (Signal, ProtonMail with PGP)</li>
+                                        <li>Code signing verification for applications</li>
+                                        <li>Digital signatures for important communications</li>
+                                        <li>Integrity monitoring and checksums</li>
+                                        <li>VPN to prevent MITM attacks</li>
+                                        <li>Hardware security keys for critical operations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- R - Repudiation -->
+                    <div class="security-level">
+                        <div class="level-header">
+                            <h3 class="level-title">📝 R - Repudiation (Denying Actions)</h3>
+                        </div>
+                        <div class="level-content">
+                            <p class="level-description">
+                                Threats where an attacker denies responsibility for actions they performed, or disputes legitimate activities.
+                            </p>
+                            <div class="level-components">
+                                <div style="width: 100%;">
+                                    <h4>Threat Examples</h4>
+                                    <ul>
+                                        <li>Denial of transactions or communications</li>
+                                        <li>Removing audit trails of activities</li>
+                                        <li>False accusations of unauthorized actions</li>
+                                        <li>Contract disputes with unverifiable communications</li>
+                                    </ul>
+
+                                    <h4>Mitigation Strategies</h4>
+                                    <ul>
+                                        <li>Comprehensive audit logging of all activities</li>
+                                        <li>Digital signatures on important communications</li>
+                                        <li>Hardware signature devices (YubiKeys, Ledger)</li>
+                                        <li>Timestamped records and backups</li>
+                                        <li>Witnesses to critical transactions</li>
+                                        <li>Verified communication channels documented</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- I - Information Disclosure -->
+                    <div class="security-level">
+                        <div class="level-header">
+                            <h3 class="level-title">🔐 I - Information Disclosure (Privacy Breach)</h3>
+                        </div>
+                        <div class="level-content">
+                            <p class="level-description">
+                                Threats involving unauthorized access or exposure of sensitive personal or business information.
+                            </p>
+                            <div class="level-components">
+                                <div style="width: 100%;">
+                                    <h4>Threat Examples</h4>
+                                    <ul>
+                                        <li>Spyware like Pegasus monitoring devices</li>
+                                        <li>Data breaches exposing personal information</li>
+                                        <li>Leaked communication transcripts</li>
+                                        <li>Location tracking and surveillance</li>
+                                    </ul>
+
+                                    <h4>Mitigation Strategies</h4>
+                                    <ul>
+                                        <li>End-to-end encryption for all communications</li>
+                                        <li>GrapheneOS on dedicated devices (prevents spyware)</li>
+                                        <li>Qubes OS for activity isolation</li>
+                                        <li>Tor Browser for anonymous browsing</li>
+                                        <li>Dark web monitoring for leaked data</li>
+                                        <li>VPN and proxy chains</li>
+                                        <li>Data minimization practices</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- D - Denial of Service -->
+                    <div class="security-level">
+                        <div class="level-header">
+                            <h3 class="level-title">⛔ D - Denial of Service (Availability Attack)</h3>
+                        </div>
+                        <div class="level-content">
+                            <p class="level-description">
+                                Threats that prevent legitimate access to systems, services, or communications through overwhelming or disabling them.
+                            </p>
+                            <div class="level-components">
+                                <div style="width: 100%;">
+                                    <h4>Threat Examples</h4>
+                                    <ul>
+                                        <li>DDoS attacks on websites or services</li>
+                                        <li>Account lockouts from brute force attempts</li>
+                                        <li>Device confiscation or theft</li>
+                                        <li>Ransomware disabling critical systems</li>
+                                    </ul>
+
+                                    <h4>Mitigation Strategies</h4>
+                                    <ul>
+                                        <li>DDoS protection services (Cloudflare)</li>
+                                        <li>Rate limiting on accounts</li>
+                                        <li>Redundant communication channels</li>
+                                        <li>Encrypted offsite backups</li>
+                                        <li>Account recovery procedures documented</li>
+                                        <li>Device tracking and remote wipe capabilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- E - Elevation of Privilege -->
+                    <div class="security-level">
+                        <div class="level-header">
+                            <h3 class="level-title">🚀 E - Elevation of Privilege (Unauthorized Access)</h3>
+                        </div>
+                        <div class="level-content">
+                            <p class="level-description">
+                                Threats where an attacker gains higher-level permissions than intended to perform unauthorized actions.
+                            </p>
+                            <div class="level-components">
+                                <div style="width: 100%;">
+                                    <h4>Threat Examples</h4>
+                                    <ul>
+                                        <li>Kernel exploits for root/admin access</li>
+                                        <li>Privilege escalation vulnerabilities</li>
+                                        <li>Compromised administrator credentials</li>
+                                        <li>Supply chain compromises in software</li>
+                                    </ul>
+
+                                    <h4>Mitigation Strategies</h4>
+                                    <ul>
+                                        <li>Principle of least privilege for all accounts</li>
+                                        <li>Operating systems with minimal attack surface (GrapheneOS, Qubes OS)</li>
+                                        <li>Regular security patching and updates</li>
+                                        <li>Signed and verified software installations</li>
+                                        <li>Sandboxed/compartmentalized execution</li>
+                                        <li>Regular penetration testing to identify vulnerabilities</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- End STRIDE Framework Section -->
+
+            <!-- Recommended Tools -->
+            <section class="services-section" id="tools">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2 class="section-title">Recommended Tools & Platforms</h2>
+                        <div class="title-line"></div>
+                    </div>
+
+                    <div class="tools-grid">
+                        <div class="tool-category">
+                            <h3>🔐 Messaging & Communication</h3>
+                            <ul>
+                                <li><strong>Signal:</strong> End-to-end encrypted messaging</li>
+                                <li><strong>Threema:</strong> Anonymous encrypted messaging</li>
+                                <li><strong>Jitsi:</strong> Self-hosted video conferencing</li>
+                                <li><strong>Proton Mail:</strong> Encrypted email service</li>
+                                <li><strong>JMP.chat:</strong> Anonymous IP phone service</li>
+                            </ul>
+                        </div>
+
+                        <div class="tool-category">
+                            <h3>🌐 Network & VPN</h3>
+                            <ul>
+                                <li><strong>Mullvad VPN:</strong> Privacy-focused VPN service</li>
+                                <li><strong>ProtonVPN:</strong> Secure VPN with privacy</li>
+                                <li><strong>Tor Browser:</strong> Anonymous internet access</li>
+                                <li><strong>GL.iNet:</strong> VPN-enabled mobile hotspot</li>
+                                <li><strong>Vilfo Router:</strong> VPN-enabled router</li>
+                            </ul>
+                        </div>
+
+                        <div class="tool-category">
+                            <h3>🔑 Authentication & Passwords</h3>
+                            <ul>
+                                <li><strong>YubiKey:</strong> Hardware security key</li>
+                                <li><strong>Bitwarden:</strong> Password manager</li>
+                                <li><strong>KeePassXC:</strong> Offline password manager</li>
+                                <li><strong>Authenticator Apps:</strong> TOTP for 2FA</li>
+                                <li><strong>Ledger/Trezor:</strong> Hardware wallets</li>
+                            </ul>
+                        </div>
+
+                        <div class="tool-category">
+                            <h3>🖥️ Operating Systems</h3>
+                            <ul>
+                                <li><strong>GrapheneOS:</strong> Privacy-focused Android</li>
+                                <li><strong>Qubes OS:</strong> Security-focused Linux</li>
+                                <li><strong>Tails OS:</strong> Amnesic Incognito Live System</li>
+                                <li><strong>macOS:</strong> With full disk encryption</li>
+                                <li><strong>Linux (Hardened):</strong> Custom security configs</li>
+                            </ul>
+                        </div>
+
+                        <div class="tool-category">
+                            <h3>🔍 Monitoring & Intelligence</h3>
+                            <ul>
+                                <li><strong>Dark Web Monitoring:</strong> Leak detection services</li>
+                                <li><strong>Have I Been Pwned:</strong> Data breach checking</li>
+                                <li><strong>Shodan:</strong> Internet device search</li>
+                                <li><strong>Splunk:</strong> Log analysis and monitoring</li>
+                                <li><strong>Threat Intelligence Feeds:</strong> Real-time threat data</li>
+                            </ul>
+                        </div>
+
+                        <div class="tool-category">
+                            <h3>🎯 Security Hardening</h3>
+                            <ul>
+                                <li><strong>uBlock Origin:</strong> Advanced adblocker</li>
+                                <li><strong>Privacy Badger:</strong> Tracker blocking</li>
+                                <li><strong>LUKS:</strong> Disk encryption</li>
+                                <li><strong>PGP/GPG:</strong> Email encryption</li>
+                                <li><strong>Backup Tools:</strong> Encrypted backups</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- End Recommended Tools -->
+
+            <!-- Security Behaviors Section -->
+            <section class="about-section">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2 class="section-title">Security Behavior Guidelines</h2>
+                        <div class="title-line"></div>
+                    </div>
+
+                    <div class="security-level">
+                        <div class="level-header">
+                            <h3 class="level-title">🎓 Best Practices & Behaviors</h3>
+                        </div>
+                        <div class="level-content">
+                            <div class="level-components">
+                                <div style="width: 100%;">
+                                    <h4>Phishing & Social Engineering</h4>
+                                    <ul>
+                                        <li>Default distrust: verify before trusting</li>
+                                        <li>Check email sender addresses carefully</li>
+                                        <li>Identify warning signs of phishing</li>
+                                        <li>Never click links in unsolicited emails</li>
+                                        <li>Verify unusual requests through secondary channels</li>
+                                        <li>Training and simulation exercises regularly</li>
+                                    </ul>
+
+                                    <h4>Social Media Security</h4>
+                                    <ul>
+                                        <li>Minimize personal information shared</li>
+                                        <li>Configure maximum privacy settings</li>
+                                        <li>Do not accept friend requests from strangers</li>
+                                        <li>Use pseudonyms for public profiles</li>
+                                        <li>Review tagged photos and mentions</li>
+                                        <li>Avoid sharing location, travel, or schedule information</li>
+                                    </ul>
+
+                                    <h4>Physical Security</h4>
+                                    <ul>
+                                        <li>Lock devices when away from desk</li>
+                                        <li>Never leave devices unattended</li>
+                                        <li>Aware of surroundings when handling devices (shoulder surfing)</li>
+                                        <li>Use privacy screens for sensitive work</li>
+                                        <li>Store devices securely when traveling</li>
+                                        <li>Disable Bluetooth/NFC in secure mode</li>
+                                    </ul>
+
+                                    <h4>Data Management</h4>
+                                    <ul>
+                                        <li>Use secure channels for sensitive communications</li>
+                                        <li>Encrypt sensitive documents</li>
+                                        <li>Apply principle of least privilege to access</li>
+                                        <li>Perform regular digital cleanup and deletion</li>
+                                        <li>Maintain encrypted offsite backups</li>
+                                        <li>Document and log important actions</li>
+                                    </ul>
+
+                                    <h4>Communication Compartmentalization</h4>
+                                    <ul>
+                                        <li><strong>Family Circle:</strong> Signal, ProtonMail (maximum trust)</li>
+                                        <li><strong>Business Circle:</strong> Signal with disappearing messages</li>
+                                        <li><strong>Public Communications:</strong> Pseudonymous accounts</li>
+                                        <li>Never mix contexts in communications</li>
+                                        <li>Verify contacts through independent channels</li>
+                                        <li>Review and audit all communication relationships regularly</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- End Security Behaviors -->
+
+            <!-- Contact Section -->
+            <section class="contact-section" id="contact">
+                <div class="section-container">
+                    <div class="section-header">
+                        <h2 class="section-title">Tailored Security Assessment</h2>
+                        <div class="title-line"></div>
+                    </div>
+                    
+                    <div class="contact-content">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <h3>Vulnerability Assessment</h3>
+                                <p>We can evaluate your current security posture against the STRIDE framework and identify specific gaps in your threat model.</p>
+                            </div>
+                            <div class="contact-item">
+                                <h3>Signal</h3>
+                                <p>+1 (666) 626-2626</p>
+                            </div>
+                            <div class="contact-item">
+                                <h3>Threema</h3>
+                                <p>ID: 123E23E</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- End Contact Section -->
+            
+            
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>Singularidad</h4>
+                        <p>Advanced Cybersecurity & Digital Forensics</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="index.html#home">Home</a></li>
+                            <li><a href="index.html#about">About</a></li>
+                            <li><a href="index.html#services">Services</a></li>
+                            <li><a href="security-levels.html">Security Levels</a></li>
+                            <li><a href="implementation.html">Implementation</a></li>
+                            <li><a href="resources.html">Resources</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Connect</h4>
+                        <div class="footer-social">
+                            <a href="https://facebook.com/singularidadmx" target="_blank">Facebook</a>
+                            <a href="https://instagram.com/singularidadmx" target="_blank">Instagram</a>
+                            <a href="https://x.com/singularidad" target="_blank">X</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Singularidad Security Services. All rights reserved.</p>
+                    <p>Protecting your digital identity with advanced encryption and intelligence.</p>
+                </div>
+            </footer>
+            <!-- End Footer -->
+            
+            <!-- Threema Chat Button -->
+            <a href="https://threema.ch" target="_blank" class="threema-button" title="Chat via Threema (ID: 123E23E)">
+                <span class="button-icon">💬</span>
+                <span class="button-text">Threema</span>
+            </a>
+            <!-- End Chat Button -->
+        
+        </div>
+        <!-- End Page Wrap -->
+        
+        <!-- JS -->
+        <script src="js/modern-script.js"></script>
+        
+    </body>
+</html>
