@@ -118,11 +118,23 @@ body {
     top: 0;
     width: 100%;
     height: 80px;
-    background: rgba(0, 0, 0, 0.95);
-    border-bottom: 2px solid var(--accent-green);
-    backdrop-filter: blur(10px);
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.96), rgba(0, 20, 40, 0.95));
+    border-bottom: 2px solid rgba(0, 255, 65, 0.5);
+    backdrop-filter: blur(15px);
     z-index: 1000;
-    box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+    box-shadow: 0 0 30px rgba(0, 255, 65, 0.25), inset 0 1px 0 rgba(0, 212, 255, 0.15);
+    animation: navbarGlow 3s ease-in-out infinite;
+}
+
+@keyframes navbarGlow {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(0, 255, 65, 0.25), inset 0 1px 0 rgba(0, 212, 255, 0.15);
+        border-bottom-color: rgba(0, 255, 65, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(0, 255, 65, 0.35), inset 0 1px 0 rgba(0, 212, 255, 0.25);
+        border-bottom-color: rgba(0, 212, 255, 0.6);
+    }
 }
 
 .navbar-container {
@@ -133,6 +145,31 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+}
+
+.navbar-container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-green), var(--accent-cyan), transparent);
+    animation: scanline 3s linear infinite;
+}
+
+@keyframes scanline {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
 }
 
 .navbar-logo {
@@ -141,7 +178,9 @@ body {
     color: var(--accent-green);
     text-decoration: none;
     letter-spacing: 2px;
-    animation: textGlow 2s ease-in-out infinite;
+    position: relative;
+    cursor: pointer;
+    z-index: 2;
 }
 
 .logo-text {
@@ -149,21 +188,140 @@ body {
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    display: inline-block;
+    animation: glitch-main 2.5s ease-in-out infinite;
+    position: relative;
+    text-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
 }
 
-@keyframes textGlow {
+/* Glitch Effect - Main */
+@keyframes glitch-main {
     0%, 100% {
-        text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+        text-shadow: 
+            3px 0px var(--accent-green),
+            -3px 0px var(--accent-cyan),
+            0 0 15px rgba(0, 255, 65, 0.4);
+    }
+    25% {
+        text-shadow: 
+            -2px 2px var(--accent-green),
+            2px -2px var(--accent-cyan),
+            0 0 20px rgba(0, 212, 255, 0.5);
     }
     50% {
-        text-shadow: 0 0 20px rgba(0, 255, 65, 0.8);
+        text-shadow: 
+            2px -3px var(--accent-green),
+            -2px 3px var(--accent-cyan),
+            0 0 25px rgba(0, 255, 65, 0.6);
+        filter: brightness(1.2);
+    }
+    75% {
+        text-shadow: 
+            -3px 1px var(--accent-green),
+            3px -1px var(--accent-cyan),
+            0 0 20px rgba(0, 212, 255, 0.4);
+    }
+}
+
+/* Glitch Effect - Before (Superior) */
+.logo-text::before {
+    content: attr(data-text);
+    position: absolute;
+    top: -2px;
+    left: 2px;
+    width: 100%;
+    height: 100%;
+    color: var(--accent-green);
+    z-index: -1;
+    opacity: 0.7;
+    animation: glitch-before 0.3s infinite;
+    text-shadow: -2px 0 var(--accent-cyan);
+}
+
+@keyframes glitch-before {
+    0% {
+        clip-path: polygon(0 0, 100% 0, 100% 35%, 0 36%);
+        transform: translate(-2px, -2px);
+    }
+    20% {
+        clip-path: polygon(0 0, 100% 0, 100% 30%, 0 32%);
+        transform: translate(2px, -1px);
+    }
+    40% {
+        clip-path: polygon(0 0, 100% 0, 100% 40%, 0 38%);
+        transform: translate(-1px, 1px);
+    }
+    60% {
+        clip-path: polygon(0 0, 100% 0, 100% 25%, 0 28%);
+        transform: translate(2px, -2px);
+    }
+    80% {
+        clip-path: polygon(0 0, 100% 0, 100% 50%, 0 48%);
+        transform: translate(-2px, 2px);
+    }
+    100% {
+        clip-path: polygon(0 0, 100% 0, 100% 35%, 0 36%);
+        transform: translate(-2px, -2px);
+    }
+}
+
+/* Glitch Effect - After (Inferior) */
+.logo-text::after {
+    content: attr(data-text);
+    position: absolute;
+    bottom: -2px;
+    right: 2px;
+    width: 100%;
+    height: 100%;
+    color: var(--accent-cyan);
+    z-index: -1;
+    opacity: 0.7;
+    animation: glitch-after 0.3s infinite;
+    text-shadow: 2px 0 var(--accent-green);
+}
+
+@keyframes glitch-after {
+    0% {
+        clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+        transform: translate(2px, 2px);
+    }
+    20% {
+        clip-path: polygon(0 70%, 100% 68%, 100% 100%, 0 100%);
+        transform: translate(-2px, 2px);
+    }
+    40% {
+        clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+        transform: translate(2px, -1px);
+    }
+    60% {
+        clip-path: polygon(0 72%, 100% 75%, 100% 100%, 0 100%);
+        transform: translate(-1px, -2px);
+    }
+    80% {
+        clip-path: polygon(0 50%, 100% 52%, 100% 100%, 0 100%);
+        transform: translate(2px, 1px);
+    }
+    100% {
+        clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+        transform: translate(2px, 2px);
     }
 }
 
 .navbar-menu {
     display: flex;
     list-style: none;
-    gap: 40px;
+    gap: 35px;
+    position: relative;
+}
+
+.navbar-menu::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -20px;
+    right: -20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.2), transparent);
 }
 
 .navbar-item {
@@ -173,46 +331,86 @@ body {
 .navbar-link {
     color: var(--text-primary);
     text-decoration: none;
-    font-size: 14px;
-    letter-spacing: 1px;
+    font-size: 12px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    transition: all 0.3s ease;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     position: relative;
+    padding: 10px 12px;
+    display: block;
+    font-weight: 600;
+}
+
+.navbar-link::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+    opacity: 0.1;
+    transition: width 0.4s ease;
+    border-radius: 2px;
+    z-index: -1;
+    transform: translateY(-50%);
 }
 
 .navbar-link::after {
     content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -2px;
     left: 0;
     width: 0;
     height: 2px;
-    background: var(--accent-green);
-    transition: width 0.3s ease;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+    transition: width 0.4s ease;
+    box-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
 }
 
 .navbar-link:hover::after {
     width: 100%;
 }
 
+.navbar-link:hover::before {
+    width: 100%;
+}
+
 .navbar-link:hover,
 .navbar-link.active {
     color: var(--accent-green);
-    text-shadow: 0 0 10px var(--accent-green);
+    text-shadow: 0 0 12px var(--accent-green), 0 0 25px rgba(0, 255, 65, 0.3);
+    transform: translateY(-2px);
+}
+
+.navbar-link.active {
+    background: rgba(0, 255, 65, 0.08);
+    border-radius: 2px;
+    border: 1px solid rgba(0, 255, 65, 0.25);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.15);
 }
 
 .menu-toggle {
     display: none;
     flex-direction: column;
     cursor: pointer;
+    gap: 6px;
+    z-index: 1001;
 }
 
 .bar {
     width: 25px;
     height: 3px;
-    background-color: var(--accent-green);
-    margin: 5px 0;
-    transition: 0.3s;
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan));
+    margin: 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 2px;
+    box-shadow: 0 0 8px rgba(0, 255, 65, 0.4);
+}
+
+.menu-toggle:hover .bar {
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.7);
+    filter: brightness(1.2);
 }
 
 /* =====================================================
